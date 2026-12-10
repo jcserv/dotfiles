@@ -1,0 +1,5 @@
+prefix_rule(pattern=["gh", "pr"], decision="allow")
+prefix_rule(pattern=["terraform", "prod", "apply"], decision="forbidden", justification="Production apply disabled.")
+prefix_rule(pattern=["terraform", "prod", "plan"], decision="forbidden", justification="Production plan disabled.")
+prefix_rule(pattern=["terraform", "plan"], decision="forbidden", justification="Terraform plan disabled.")
+prefix_rule(pattern=["terraform", "apply"], decision="forbidden", justification="Terraform apply disabled.")

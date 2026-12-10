@@ -1,0 +1,26 @@
+[user]
+	name = Jarrod Servilla
+	email = 45128231+jcserv@users.noreply.github.com
+[pull]
+	rebase = false
+[push]
+	autoSetupRemote = true
+[alias]
+  squash-all = "!f(){ git reset $(git commit-tree \"HEAD^{tree}\" \"$@\");};f"
+[init]
+	defaultBranch = main
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+[safe]
+	directory = *
+[credential]
+	helper = store
+[commit]
+	gpgsign = false
+[tag]
+	gpgsign = false
+[core]
+	pager = hunk pager

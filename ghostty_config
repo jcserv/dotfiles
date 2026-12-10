@@ -1,0 +1,7 @@
+keybind = cmd+shift+t=new_split:right
+
+keybind = all:cmd+[=previous_tab
+keybind = all:cmd+]=next_tab
+
+keybind = all:cmd+h=unbind
+keybind = all:cmd+l=unbind

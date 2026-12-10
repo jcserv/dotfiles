@@ -1,0 +1,27 @@
+# Allowlist: ignore everything except explicitly allowed config.
+*
+.chrome/chrome-native-host
+
+# Core config
+!.gitignore
+!CLAUDE.md
+!settings.json
+!.caveman-active
+
+# User-authored directories
+!agents/
+!agents/**
+!commands/
+!commands/**
+!skills/
+!skills/**
+!hooks/
+!hooks/**
+
+# Plugins — user config only, not generated caches
+!plugins/
+!plugins/config.json
+
+# Statusline scripts (user-maintained)
+!statusline.sh
+!statusline-command.sh
