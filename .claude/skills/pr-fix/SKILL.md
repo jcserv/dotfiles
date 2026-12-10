@@ -58,7 +58,7 @@ Skip only if the user says to keep changes local, or validation still fails (rep
 
 1. Confirm `git branch --show-current` equals `headRefName`. If not, stop and say so.
 2. Stage changed files by name, never `git add -A` or `git add .`.
-3. Commit with a conventional message naming the fixes (`conventional-commit` skill format).
+3. Commit with a conventional message naming the fixes (`commit` skill format).
 4. `git push`. Use `--force-with-lease` only after a rebase; never a plain `--force`.
 5. Confirm the PR reflects the push:
 
@@ -70,6 +70,7 @@ gh pr view <N> --json headRefOid,mergeable,mergeStateStatus
 `headRefOid` must equal local `HEAD`.
 After resolving conflicts, `mergeable` must not be `CONFLICTING`; re-query if it's `UNKNOWN`.
 Don't call a conflict resolved or a PR fixed until this passes, and report CI as pending until the new checks finish.
+When asked to babysit the PR, watch CI and review through the requested outcome, address authorized fixes, and recheck the new head after each push.
 
 ## Replying to reviewers
 

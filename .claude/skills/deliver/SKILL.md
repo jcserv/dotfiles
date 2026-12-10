@@ -5,7 +5,7 @@ description: Use when the user wants a feature, fix, plan, or ticket implemented
 
 # Feature Delivery
 
-Size the change first, then run the matching workflow: Lite, Standard, or Full.
+Define the outcome, then size the change and run the matching workflow: Lite, Standard, or Full.
 Every workflow is TDD (failing test, then code) and nothing is committed until the full test suite passes.
 
 ## Step 1: Read the input
@@ -20,7 +20,17 @@ In ticket mode, move the ticket to In Progress now and to In Review once the com
 Never set it to Done: this skill stops at a local commit.
 Skip any transition the ticket's workflow doesn't have.
 
-## Step 2: Size the change
+## Step 2: Define done
+
+- State the user-visible outcome, where it must work, what is in and out of scope, and what behavior or data must be preserved.
+- Turn the outcome into observable acceptance checks.
+  For a small change, a single check may be enough.
+  Derive checks from the request and ticket, and clarify ambiguities that would change the scope or result.
+- If the work spans PRs or repos, map each required change to an acceptance check and record the merge or rollout order.
+  Identify which changes are prerequisites and which make the outcome work through its normal entry point.
+- Update the checks when the user changes the goal.
+
+## Step 3: Size the change
 
 Score each factor 0, 1, or 2:
 
@@ -34,7 +44,7 @@ Score each factor 0, 1, or 2:
 **0-2: Lite. 3-4: Standard. 5+: Full.**
 A typo fix is Lite; a new field with mapper, loader and tests is Standard; a new authenticated, cached endpoint is Full.
 
-## Step 3: Prepare
+## Step 4: Prepare
 
 - Read the project's `AGENTS.md` / `CLAUDE.md` and config files to learn its package manager, test runner, linter and type checker. Use those commands throughout.
 - Unless told to work elsewhere, branch from the latest default branch as `<username>/<ticket-id>-short-desc` (or `<username>/short-desc` without a ticket).
@@ -62,16 +72,26 @@ git checkout -b <branch>
 
 ## Full (5+)
 
-1. If there's no plan, research the codebase and write one with explicit success criteria.
+1. If there's no plan, trace the existing flow and write a plan that meets the acceptance checks.
 2. Write a comprehensive failing suite and confirm it fails for the right reasons.
 3. Implement the minimal code to pass.
 4. Loop on the quality gates until the suite, lint, types, formatting and codegen are all clean.
 5. Review for security, performance, correctness and maintainability (a subagent or the `pr-review` lens). Fix Critical and High findings; note the rest.
 6. Consolidate TDD scaffolding into a lean behavior suite (`refine-tests` skill if available).
 
+## Verify the outcome
+
+- Run each acceptance check against the complete change.
+  For a stack, verify the combined heads across repos through the normal entry point, including any migrations, configuration, and rollout dependencies in scope.
+- If any check fails, fix the gap and rerun it before calling the work complete.
+  If a required check needs access, approval, or a rollout outside the task's scope, report the specific check as pending and name what would verify it.
+- Report the evidence for each acceptance check and any remaining dependency.
+  Link the relevant run, dashboard query, or code, or give the shortest reproducible check.
+  Claim the full outcome only when the combined behavior meets the acceptance checks.
+
 ## Commit and report
 
-Commit with the `conventional-commit` skill if available, otherwise a conventional commit.
+Commit with the `commit` skill if available, otherwise a conventional commit.
 In ticket mode, move the ticket to In Review.
 
 Then report briefly: what was built and why, files touched, tests and gates with results, the branch and commit, any ticket transition, and anything deferred.
@@ -79,5 +99,5 @@ Don't re-paste diffs or logs.
 
 ## When stuck
 
-Try the project's recovery steps (reinstall, clear caches, regenerate codegen), search the exact error, and look for similar code in the repo.
-If still blocked, stop and report what you tried.
+Run safe, bounded read-only checks yourself and try authorized project recovery steps.
+If you still need the user's help, report what you found and the specific decision, access, or approval needed.

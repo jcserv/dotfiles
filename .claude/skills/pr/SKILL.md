@@ -36,6 +36,8 @@ Write the body to `.github/pr/pr_body_${IDENTIFIER}.md`.
 
 - Never put the title in the body, as a heading or in prose. It only goes in `--title`.
 - The main section (Summary or Overview) is 2-5 bullets, one idea each.
+- Lead with why the change matters.
+- Keep only details the reviewer needs to understand the change, verify it, or sequence the rollout.
 - Describe the final diff against the base, not how you got there: no debugging story, CI failures, review rounds or abandoned approaches.
 - Bullets only, one line each, plain words. No preamble and no closing summary.
 - Don't hard-wrap: GitHub renders a single newline as a line break. Each bullet or paragraph is one line.

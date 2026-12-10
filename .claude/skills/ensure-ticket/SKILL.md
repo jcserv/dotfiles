@@ -6,6 +6,8 @@ description: Use when the user needs a Linear ticket linked to the current work.
 # Ensure Ticket
 
 Make sure the work is tied to a Linear ticket, finding one before creating one.
+The Linear calls below (`get_issue`, `list_teams`, `list_projects`) come from Linear's MCP server.
+Without Linear access, ask the user for the ticket ID.
 
 ## Step 1: Look for an existing ticket
 
@@ -13,18 +15,26 @@ Make sure the work is tied to a Linear ticket, finding one before creating one.
 - Recent commits (`git log --oneline -20`) contain a bracketed ID like `[PROJ-1234]`.
 - The plan file or conversation names a ticket.
 
-Confirm any candidate with the Linear MCP's `get_issue`.
+Confirm any candidate with `get_issue`.
 If it resolves, return its ID and URL and stop.
 
 ## Step 2: Resolve the team
 
-Check memory for a `project`-type memory recording this repo's Linear team (and maybe project), keyed by `git remote get-url origin`, never the local path.
-If none exists, call `list_teams`, ask with `AskUserQuestion`, and save the answer to memory.
+Team and project are stored in global git config, keyed by the origin's `owner/repo` so every clone and harness resolves the same way:
+
+```bash
+repo=$(git remote get-url origin | sed -E 's#\.git$##; s#^.*[:/]([^/]+/[^/]+)$#\1#')
+git config --global --get "ensure-ticket.$repo.team"
+git config --global --get "ensure-ticket.$repo.project"
+```
+
+If no team is stored, call `list_teams`, ask the user, and save the answer:
+`git config --global "ensure-ticket.$repo.team" "<team key>"`.
 
 ## Step 3: Match a project
 
-If memory has no project, call `list_projects` for the team and match by plain keyword overlap with the repo name and the issue you're about to file.
-With exactly one confident match, use it and save it to memory.
+If none is stored, call `list_projects` for the team and match by plain keyword overlap with the repo name and the issue you're about to file.
+With exactly one confident match, use it and save it to `ensure-ticket.$repo.project`.
 Otherwise leave the project unset, save nothing, and mention it.
 
 ## Step 4: Create and return

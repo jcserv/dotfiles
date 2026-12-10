@@ -73,4 +73,4 @@ MSG
 git show --stat HEAD
 ```
 
-If a PR is the likely next step, mention the `pull-request` or `pr` skill, but don't open one unprompted.
+If a PR is the likely next step, mention the `pr` skill, but don't open one unprompted.

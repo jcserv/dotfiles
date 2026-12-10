@@ -20,6 +20,7 @@ gh pr view <N> --json commits --jq '.commits[].messageHeadline'
 ```
 
 Note the stated intent and ticket.
+For a stacked PR, identify the base of the stack and read companion changes that affect the behavior under review.
 Rank files by risk (high: schemas, migrations, API shapes; medium: business logic; low: tests, config) and list downstream consumers, flagging unknown ones as gaps rather than asking the user.
 
 ## Phase 1: Find issues
@@ -45,7 +46,10 @@ This is the most valuable part; never skip it.
 
 ## Phase 3: Verify findings
 
-For each critical or important finding, trace the full flow, and check whether other commits, nearby code or existing tests already handle it.
+For each critical or important finding, trace the full flow and compare it with the PR base, or the base of the stack for stacked changes.
+Check whether companion changes, nearby code, or existing tests already address it and identify the PR that introduced it, if any.
+Before recommending that a finding block the PR, name the affected caller or user, the triggering conditions, and the impact.
+Treat pre-existing findings as follow-ups unless the change makes them reachable or materially worse.
 Drop anything you can't confirm rather than demoting it.
 Cite `file:line` from the PR's head version of the file, not diff-relative line numbers.
 
@@ -81,7 +85,7 @@ Save to `.github/pr/pr_review_<N>.md`:
 6. **Questions for the author**: specific and tied to `file:line`.
 7. **Verdict**: recommendation and a short rationale.
 
-Then ask (via `AskUserQuestion`, multi-select) which findings to drill into.
+Then ask (multi-select, if your harness has a question tool) which findings to drill into.
 For each one picked, cover blast radius, worst case, related code paths with the same assumption, and alternatives to the fix.
 
 ## Phase 6: Post the review
