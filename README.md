@@ -81,15 +81,6 @@ Extensions:
 
 starship preset gruvbox-rainbow -o ~/.config/starship.toml
 
-## agentic workflows
-
-Tooling for [Claude Code](https://www.anthropic.com/claude-code) and other agent harnesses. Installed by `setup.sh`.
-
-- [gnhf](https://github.com/kunchenguid/gnhf) — "good night, have fun": orchestrator that runs autonomous agents overnight toward coding goals. `npm i -g gnhf`
-- [no-mistakes](https://github.com/kunchenguid/no-mistakes) — `curl -fsSL https://raw.githubusercontent.com/kunchenguid/no-mistakes/main/docs/install.sh | sh`
-- [treehouse](https://github.com/kunchenguid/treehouse) — `curl -fsSL https://kunchenguid.github.io/treehouse/install.sh | sh`
-- [firstmate](https://github.com/kunchenguid/firstmate) — no install; `git clone` then launch with your agent harness (`cd firstmate && claude`)
-
 ## other
 
 export $(grep -v '^#' .env | xargs)

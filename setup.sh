@@ -134,16 +134,6 @@ npm_install_global() {
   fi
 }
 
-curl_install() {
-  local cmd="$1" url="$2"
-  if command -v "$cmd" &>/dev/null; then
-    log "already installed: $cmd"
-  else
-    log "installing: $cmd"
-    curl -fsSL "$url" | sh
-  fi
-}
-
 prompt_install() {
   local name="$1" desc="$2" type="${3:-formula}"
   printf '\033[1;33m  install %s (%s)? [y/N] \033[0m' "$name" "$desc"
@@ -341,37 +331,6 @@ if [[ "$install_optional" =~ ^[Yy]$ ]]; then
   fi
 else
   log "skipping optional tools"
-fi
-
-# --- Agent tooling (axi + kunchenguid) ---
-
-# npm-distributed CLIs
-npm_globals=(gh-axi gnhf lavish-axi)
-for p in "${npm_globals[@]}"; do
-  npm_install_global "$p"
-done
-
-# lavish-axi session hooks (writes to ~/.claude/settings.json — idempotent)
-if command -v lavish-axi &>/dev/null; then
-  log "configuring lavish-axi hooks..."
-  lavish-axi setup hooks || log "warning: lavish-axi setup hooks failed"
-fi
-
-# curl-installed binaries
-curl_install no-mistakes "https://raw.githubusercontent.com/kunchenguid/no-mistakes/main/docs/install.sh"
-curl_install treehouse  "https://kunchenguid.github.io/treehouse/install.sh"
-
-# firstmate: no binary to install — clone and launch with your agent harness
-FIRSTMATE_DIR="$HOME/Developer/firstmate"
-if [ ! -d "$FIRSTMATE_DIR" ]; then
-  printf '\033[1;33mclone firstmate to %s? [y/N] \033[0m' "$FIRSTMATE_DIR"
-  read -r clone_fm
-  if [[ "$clone_fm" =~ ^[Yy]$ ]]; then
-    git clone https://github.com/kunchenguid/firstmate "$FIRSTMATE_DIR"
-    log "cloned firstmate -> $FIRSTMATE_DIR (run 'cd $FIRSTMATE_DIR && claude')"
-  fi
-else
-  log "already cloned: firstmate"
 fi
 
 # --- Bun + ccusage ---

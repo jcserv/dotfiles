@@ -259,7 +259,6 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
-alias gnhf-safe='gnhf --max-iterations 4 --max-tokens 1000000'
 
 if [[ "$(uname)" == "Darwin" ]]; then
   export PATH="$PATH:$HOME/Library/Python/3.10/bin"
