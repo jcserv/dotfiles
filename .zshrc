@@ -1,18 +1,22 @@
+typeset -U path
 if [[ "$(uname)" == "Darwin" ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
   export GOROOT="$(brew --prefix golang)/libexec"
 fi
 export GOPATH=$HOME/go
-export PATH="$PATH:${GOPATH}/bin:${GOROOT}/bin"
-eval "$(starship init zsh)"
-eval "$(zoxide init zsh)"
-if fzf --zsh &>/dev/null; then
-  source <(fzf --zsh)
-else
-  [ -f /usr/share/doc/fzf/examples/key-bindings.zsh ] && source /usr/share/doc/fzf/examples/key-bindings.zsh
-  [ -f /usr/share/doc/fzf/examples/completion.zsh ] && source /usr/share/doc/fzf/examples/completion.zsh
+[[ -z ${GOROOT:-} ]] || path+=("$GOROOT/bin")
+path+=("$GOPATH/bin")
+if (( $+commands[starship] )); then eval "$(starship init zsh)"; fi
+if (( $+commands[zoxide] )); then eval "$(zoxide init zsh)"; fi
+if [[ -t 0 && -t 1 && -o zle ]]; then
+  if fzf --zsh &>/dev/null; then
+    source <(fzf --zsh)
+  else
+    [[ ! -r /usr/share/doc/fzf/examples/key-bindings.zsh ]] || source /usr/share/doc/fzf/examples/key-bindings.zsh
+    [[ ! -r /usr/share/doc/fzf/examples/completion.zsh ]] || source /usr/share/doc/fzf/examples/completion.zsh
+  fi
+  if (( $+commands[atuin] )); then eval "$(atuin init zsh)"; fi
 fi
-eval "$(atuin init zsh)"
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" 
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion" 
@@ -28,9 +32,13 @@ alias cc="claude"
 alias gs="git status"
 alias gfp="git push --force-with-lease"
 
-alias ls="eza --icons --grid --group-directories-first"
-alias cat="bat"
-alias lzd="lazydocker"
+if (( $+commands[eza] )); then alias ls="eza --icons --grid --group-directories-first"; fi
+if (( $+commands[bat] )); then
+  alias cat=bat
+elif (( $+commands[batcat] )); then
+  alias cat=batcat
+fi
+if (( $+commands[lazydocker] )); then alias lzd=lazydocker; fi
 export UV_PYTHON_PREFERENCE=only-system
 
 # delete local branches whose remote tracking branch is gone, plus any branch
@@ -239,7 +247,7 @@ gfs() {
 
 export PATH="$HOME/.local/bin:$PATH"
 export ASDF_HASHICORP_OVERWRITE_ARCH=amd64
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+[[ ! -d "${ASDF_DATA_DIR:-$HOME/.asdf}/shims" ]] || path=("${ASDF_DATA_DIR:-$HOME/.asdf}/shims" "${path[@]}")
 #export CLAUDE_CODE_DISABLE_1M_CONTEXT=1
 export ENABLE_TOOL_SEARCH=true
 
@@ -270,4 +278,4 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 
 # mise
-eval "$(mise activate zsh)"
+if (( $+commands[mise] )); then eval "$(mise activate zsh)"; fi
